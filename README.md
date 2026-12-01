@@ -45,14 +45,16 @@ cell has 30 rows.
 - **Traceability:** `sca_sha256`, the SHA-256 of the raw `.sca` file the row was extracted from.
 
 Each run lasts 3600 s of simulated time with an 80 s warm-up; the features are measured in the
-window 80–3600 s. The header of [`campaign_v2/extract_v2.py`](campaign_v2/extract_v2.py)
-documents every column and its time window.
+window 80–3600 s. [`DATA_DICTIONARY_v2.md`](DATA_DICTIONARY_v2.md) gives the unit, time window and
+definition of all 23 columns; the header of [`campaign_v2/extract_v2.py`](campaign_v2/extract_v2.py)
+documents the same information in the code.
 
 ## Repository structure
 
 ```text
 .
 |-- README.md, CITATION.cff, CHANGELOG.md
+|-- DATA_DICTIONARY_v2.md   all 23 columns: unit, time window, definition
 |-- LICENSE                 CC BY 4.0 (data and documentation)
 |-- LICENSES.md, LICENSES/  licence of each component; GPL-3.0, LGPL-2.1 and MIT texts
 |-- SOURCE_REVISION.txt     source commit and INET tag of this release
@@ -90,8 +92,9 @@ Zenodo files are.
 
 ## Provenance
 
-- **Simulator:** OMNeT++ 5.7.1 and INET 4.2.10 with the RPL patch (tag `ambiente-revisao-v1`).
-  The source revision is in [`SOURCE_REVISION.txt`](SOURCE_REVISION.txt).
+- **Simulator:** OMNeT++ 5.7.1 and INET 4.2.10 with the RPL patch (release tag `v2.0.0`; the
+  development environment tag `ambiente-revisao-v1` and the source commit are recorded in
+  [`SOURCE_REVISION.txt`](SOURCE_REVISION.txt)).
 - **Runs:** runs 0–29 per cell with `seed-set = run`, so run *k* uses the same seeds in every cell.
   Only scalars are recorded. The `.ini` files are not modified: every deviation from a default
   run is a command-line option recorded in [`campaign_v2/manifest.txt`](campaign_v2/manifest.txt).
@@ -131,18 +134,32 @@ into `campaign_v2/results/` and run the processing step. The result is byte-iden
 ## Known properties (documented, not corrected)
 
 - **Radio channel:** the `radioMedium.attenuation.*` lines of the `.ini` files have no effect in
-  INET 4.2.10. The effective channel is `BreakpointPathLoss` without shadowing, so
-  `Avg_RSSI_dBm` is nearly constant (cell means between −81.56 and −81.51 dBm) and the post-warm-up
-  `DIS_Count` is 0 in all 600 runs. Both are released for schema continuity; they are not
-  link-quality measurements and should not be used as predictors.
+  INET 4.2.10. The effective channel is `BreakpointPathLoss` without shadowing, so `Avg_RSSI_dBm`
+  varies little (cell means between −81.56 and −81.51 dBm). INET reports it as the minimum, over
+  the frame, of signal + interference + noise: it is not a link-quality measurement, but it rises
+  by 0.02–0.05 dB (4–6 within-cell standard deviations) under flooding and backoff, so it can
+  serve as an interference indicator. `DIS_Count` is 0 in all 600 runs and is released only for
+  schema continuity.
+- **Frame sizes and fragmentation:** the effective MAC is `Ieee802154NarrowbandMac` with an IPv6
+  MTU of 118 B (the `.ini` lines setting another MAC type and a 1500 B MTU have no effect).
+  Legitimate packets form 113 B frames. Each 152 B attack payload forms a 200 B IPv6 datagram that
+  is fragmented into three frames (121, 121 and 89 B); no frame exceeds the 127 B IEEE 802.15.4
+  limit. No 6LoWPAN header compression is modeled.
+- **Attackers in aggregates:** all node-level sums and means are over every `host[i]`, including
+  attackers and wormhole tunnel endpoints (sink excluded). Under flooding and backoff the attacker
+  alone consumes about 205–216 J against 8.5–9.8 J for an honest sensor, so `Energy_Consumed_J`
+  is dominated by the attacker; honest-only values can be recomputed from the per-node scalars in
+  the raw `.sca` files.
+- **Throughput and PDR:** with a fixed offered load, `Throughput_kbps` equals `PDR_percent` times
+  a per-topology factor (within 0.18 %); ablations should remove both
+  ([`campaign_v2/benchmark_v2_ablation_no_pdr_thr.py`](campaign_v2/benchmark_v2_ablation_no_pdr_thr.py)).
 - **PDR window boundary:** `PDR_percent` counts packets sent and received after the warm-up and is
   not capped. One run (`Grid48_Normal` run 14) has a PDR of 100.033 %: one packet was sent at
   79.992 s and received at 80.013 s, so it counts as received but not as sent.
 - **Wormhole endpoints:** the malicious (second) endpoint of each tunnel also drops transit
   packets; the tunnels and their endpoints are listed in `campaign_v2/cells.csv`. Lured honest
   parents and attackers can form two-node DAO loops, which RPL rejects ("loop detected"); this
-  is why `DAO_Received_Total` can exceed
-  `DAO_Forwarded_Total + DAO_Dropped_Total`.
+  is why `DAO_Received_Total` can exceed `DAO_Forwarded_Total + DAO_Dropped_Total`.
 - **Grid 100 settings:** Grid 100 uses a 6 s legitimate send interval (55 s in the other grids) and
   no MAC retries.
 
