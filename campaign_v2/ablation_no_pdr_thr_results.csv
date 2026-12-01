@@ -1,0 +1,38 @@
+# benchmark_v2_ablation_no_pdr_thr.py; features sha256=70fb129b80de6d976f294159f860fbd79b60f0d8c05c1aca25bc5b9471550223; python 3.10.12, numpy 2.2.6, scikit-learn 1.7.2; seed=42
+feature_set,features,protocol,model,fold,accuracy,macro_f1
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,random,RF,,0.9750,0.9750
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid35,0.8000,0.7333
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid48,0.9533,0.9532
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid63,0.8400,0.8200
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid99,0.4200,0.2723
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,mean,0.7533,0.6947
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,random,LR,,0.9333,0.9329
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid35,0.8000,0.7333
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid48,0.8933,0.8852
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid63,0.8733,0.8730
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid99,0.2067,0.0874
+F6 (control),DIO_Count;Rank_Changes;PDR_percent;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,mean,0.6933,0.6447
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,random,RF,,0.9667,0.9667
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid35,0.8000,0.7333
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid48,0.8200,0.7870
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid63,0.8867,0.8768
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,Grid99,0.4000,0.2333
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,RF,mean,0.7267,0.6576
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,random,LR,,0.8333,0.8322
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid35,0.7867,0.7273
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid48,0.8200,0.7743
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid63,0.8000,0.7333
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,Grid99,0.4000,0.2721
+without PDR (control),DIO_Count;Rank_Changes;Avg_Delay_ms;Throughput_kbps;Energy_Consumed_J,loto,LR,mean,0.7017,0.6268
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,random,RF,,0.9667,0.9667
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,RF,Grid35,0.8000,0.7333
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,RF,Grid48,0.8600,0.8587
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,RF,Grid63,0.8133,0.7614
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,RF,Grid99,0.4000,0.2333
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,RF,mean,0.7183,0.6467
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,random,LR,,0.7833,0.7818
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,LR,Grid35,0.7867,0.7273
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,LR,Grid48,0.8200,0.7743
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,LR,Grid63,0.8000,0.7333
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,LR,Grid99,0.7400,0.6859
+without PDR and Throughput,DIO_Count;Rank_Changes;Avg_Delay_ms;Energy_Consumed_J,loto,LR,mean,0.7867,0.7302
